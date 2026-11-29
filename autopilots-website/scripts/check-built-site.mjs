@@ -2,6 +2,13 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { extname, join, normalize, relative, resolve } from "node:path";
 
 const root = resolve("dist");
+const siteOrigin = new URL(
+  process.env.PUBLIC_SITE_URL || "https://auto-pilots.io",
+).origin;
+if (
+  !["https://auto-pilots.io", "https://www.auto-pilots.io"].includes(siteOrigin)
+)
+  throw new Error("Onbekend publiek Autopilots-domein voor releasecontrole");
 const htmlFiles = [];
 const walk = (directory) => {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
@@ -32,7 +39,7 @@ const decodeHtml = (value) =>
     .replaceAll("&lt;", "<")
     .replaceAll("&gt;", ">");
 const shareImagePath = "/og/autopilots-social-20261118.png";
-const shareImageUrl = `https://auto-pilots.io${shareImagePath}`;
+const shareImageUrl = new URL(shareImagePath, siteOrigin).href;
 const shareImage = readFileSync(join(root, shareImagePath));
 if (
   shareImage.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" ||
@@ -95,7 +102,7 @@ for (const file of htmlFiles) {
       )
         errors.push(`${page}: onjuiste of dubbele deelmetadata ${key}`);
     }
-    if (!canonical?.startsWith("https://auto-pilots.io/"))
+    if (!canonical?.startsWith(`${siteOrigin}/`))
       errors.push(
         `${page}: canonical moet een absolute publieke HTTPS-URL zijn`,
       );
@@ -154,10 +161,7 @@ for (const file of htmlFiles) {
     if (checked.has(key)) continue;
     checked.add(key);
     const clean = href.split("#")[0].split("?")[0];
-    const sourceUrl = new URL(
-      page,
-      process.env.PUBLIC_SITE_URL || "https://auto-pilots.io",
-    );
+    const sourceUrl = new URL(page, siteOrigin);
     const targetUrl = new URL(clean, sourceUrl);
     let target = join(root, decodeURIComponent(targetUrl.pathname));
     if (targetUrl.pathname.endsWith("/")) target = join(target, "index.html");
