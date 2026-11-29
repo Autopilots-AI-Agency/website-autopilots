@@ -371,7 +371,10 @@ test("semantic, keyboard-friendly and without horizontal overflow", async ({
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    "https://auto-pilots.io/calculator/",
+    new URL(
+      "/calculator/",
+      process.env.PUBLIC_SITE_URL || "https://auto-pilots.io",
+    ).href,
   );
   const result = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
