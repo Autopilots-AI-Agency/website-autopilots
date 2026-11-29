@@ -3,6 +3,20 @@
 Status: complete Rumata migration resumed on explicit user authority, 2026-10-28.
 The existing Netlify production host remains active until full acceptance.
 
+## Current release parity and domain — 2026-11-29
+
+- Public Netlify and protected main identify `bfe8c86fc48cbeaa86aa4cd9a13baff1de6fc4f5`.
+  The Rumata origin still identifies `f6a83fd3bd8f7981fa46008ba046a42e5dd5a61f`;
+  `/calculator/` and `/bedanktpagina-stripe/` return 404 there and 200 on Netlify.
+- The Rumata custom-domain API explicitly rejects `auto-pilots.io` as a root
+  domain and recommends `www.auto-pilots.io`. No DNS or email records changed.
+  A full Netlify exit with www requires an independently verified HTTPS redirect
+  for the apex and a plan for provider callbacks (do not assume redirects will
+  preserve webhook behavior). Keep Netlify active during acceptance.
+- The Rumata build sets the www origin. Release checks now validate canonical
+  URLs and social assets against the configured, allowlisted Autopilots origin
+  instead of treating correct www metadata as a release failure.
+
 ## Rumata hosted acceptance — 2026-10-29 (Bangkok)
 
 The actual factory allowance is now 41,943,040 bytes (40 MiB); no paid asset-size
