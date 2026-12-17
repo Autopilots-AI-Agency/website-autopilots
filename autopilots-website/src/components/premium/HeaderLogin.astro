@@ -1,0 +1,51 @@
+---
+import type { SupportedLocale } from '../../i18n/languages';
+
+interface Props { locale: SupportedLocale }
+const { locale } = Astro.props;
+const labels = {
+  nl: 'Inloggen',
+  en: 'Log in',
+  es: 'Iniciar sesión',
+  de: 'Anmelden',
+  it: 'Accedi',
+  fr: 'Connexion',
+} satisfies Record<SupportedLocale, string>;
+---
+
+<a class="ap-header-login" href="https://login.auto-pilots.io/">{labels[locale]}</a>
+
+<style>
+  .ap-header-login {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border: 1px solid #bd875d80;
+    border-radius: 6px;
+    color: #f6f1e9;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .ap-header-login:hover,
+  .ap-header-login:focus-visible {
+    background: #bd875d22;
+    border-color: #d8b394;
+  }
+
+  .ap-header-login:focus-visible {
+    outline: 2px solid #d8b394;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 760px) {
+    .ap-header-login {
+      padding-inline: 10px;
+      font-size: 11px;
+    }
+  }
+</style>

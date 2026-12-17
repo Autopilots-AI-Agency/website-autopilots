@@ -1,6 +1,7 @@
 ---
 import { intakePath } from '../../config/intake';
 import LanguageSwitcher from '../layout/LanguageSwitcher.astro';
+import HeaderLogin from './HeaderLogin.astro';
 import { localizedPath } from '../../i18n/routes';
 import type { SupportedLocale } from '../../i18n/languages';
 const {locale='nl',contentId='page.home'}=Astro.props as {locale:SupportedLocale;contentId?:string};
@@ -9,7 +10,19 @@ const labels={nl:'Start de AI-scan',en:'Start the AI scan',de:'KI-Scan starten',
 <header class="ed-header">
  <div class="ap-container ed-header-inner">
   <a class="ed-logo" href={localizedPath('page.home',locale)} aria-label="Autopilots home">AUTOPILOTS</a>
-  <div class="ed-header-actions"><LanguageSwitcher locale={locale} contentId={contentId}/><a class="ed-scan" href={intakePath(locale)} title={labels[locale]} data-ap-event="intake_started"><span>{labels[locale]}</span><small>{locale==='de'?'KI':locale==='nl'||locale==='en'?'AI':'IA'}-scan</small><b aria-hidden="true">↗</b></a></div>
+  <div class="ed-header-actions"><LanguageSwitcher locale={locale} contentId={contentId}/><HeaderLogin locale={locale}/><a class="ed-scan" href={intakePath(locale)} title={labels[locale]} data-ap-event="intake_started"><span>{labels[locale]}</span><small>{locale==='de'?'KI':locale==='nl'||locale==='en'?'AI':'IA'}-scan</small><b aria-hidden="true">↗</b></a></div>
  </div>
  <div class="ed-reading-track" aria-hidden="true"><i></i></div>
 </header>
+
+<style>
+ @media (max-width: 380px) {
+  :global(#ap-editorial-site) .ed-header-inner {
+    flex-wrap: wrap;
+    padding-block: 12px;
+  }
+  .ed-header-actions {
+    margin-inline-start: auto;
+  }
+ }
+</style>
