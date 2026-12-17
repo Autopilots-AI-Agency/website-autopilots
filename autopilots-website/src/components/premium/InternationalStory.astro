@@ -1,5 +1,5 @@
 ---
-import HomeLanguage from './HomeLanguage.astro';
+import HomeHeader from './HomeHeader.astro';
 import QuizCTA from './QuizCTA.astro';
 import ScrollNarrative from './UnifiedStory.astro';
 import ShowcasePicker from './ShowcasePicker.astro';
@@ -15,7 +15,7 @@ const chapters=[['medewerkers','AI-medewerkers','Een extra collega. Voor jouw kl
 ---
 <div id="ap-connected">
  <ScrollNarrative/><ShowcasePicker locale={locale}/>
- <header class="cs-header cs-wrap"><a class="cs-logo" href={`/${locale}/`} aria-label="Autopilots home">AUTOPILOTS</a><HomeLanguage locale={locale}/><QuizCTA label={t('Start de AI-scan')} compact locale={locale}/></header>
+ <HomeHeader locale={locale} />
  <div class="cs-content">
  <section class="cs-hero cs-wrap" id="vertrek"><div class="cs-eyebrow"><i></i>{t('MAATWERK VOOR HET MKB')}</div><h1>{t('Je bedrijf kan meer.')}<br/><em>{t('Bouw wat daarvoor nodig is.')}</em></h1><p class="cs-intro">{t('Wij bouwen AI-medewerkers, maatwerksoftware en websites voor het mkb.')}</p><a class="cs-discover" href="#medewerkers">{t('Ontdek jouw mogelijkheden')} </a></section>
  {chapters.map((chapter,index)=><section class="cs-chapter" id={chapter[0]} data-chapter={index}><div class="cs-scene cs-wrap"><div class="cs-copy"><p class="cs-eyebrow">0{index+1} / {t(chapter[1])}</p><h2>{t(chapter[2])}</h2><p>{t(chapter[3])}</p></div><div class={`cs-visual visual-${index}`}><div class="cs-windowbar">AUTOPILOTS / {t(chapter[1])}</div><p class="cs-footnote">{t(chapter[3])}</p></div></div></section>)}

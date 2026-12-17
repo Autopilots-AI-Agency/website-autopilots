@@ -1,0 +1,49 @@
+---
+import HeaderLogin from './HeaderLogin.astro';
+import HomeLanguage from './HomeLanguage.astro';
+import QuizCTA from './QuizCTA.astro';
+import { translator } from './showcase-i18n';
+import type { SupportedLocale } from '../../i18n/languages';
+
+interface Props { locale?: SupportedLocale }
+const { locale = 'nl' } = Astro.props;
+const t = translator(locale);
+---
+
+<header class="cs-header cs-wrap">
+  <a class="cs-logo" href={`/${locale}/`} aria-label="Autopilots home">AUTOPILOTS</a>
+  <div class="home-header-actions">
+    <HomeLanguage locale={locale} />
+    <HeaderLogin locale={locale} />
+    <QuizCTA label={t('Start de AI-scan')} compact locale={locale} />
+  </div>
+</header>
+
+<style>
+  .home-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    max-width: 100%;
+    margin-inline-start: auto;
+  }
+
+  @media (max-width: 700px) {
+    :global(#ap-connected) .cs-header {
+      height: auto;
+      min-height: 78px;
+      flex-wrap: wrap;
+      padding-block: 12px;
+    }
+
+    .home-header-actions {
+      gap: 8px;
+    }
+
+    :global(#ap-connected) .home-header-actions :global(.p-cta) {
+      flex-shrink: 1;
+      text-align: center;
+    }
+  }
+</style>
